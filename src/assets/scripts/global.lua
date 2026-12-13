@@ -1,16 +1,26 @@
 smap = {nil, nil}
 keyList = {}
 
+mpos = {x = 0, y = 0}
+
+sfx = {}
+
 default_pos1 = vmath.vector3(0, 0, 0)
 default_pos2 = vmath.vector3(0, 0, 0)
 
-xSpeed = 8
+screenw = sys.get_config_int("display.width")
+screenh = sys.get_config_int("display.height")
+
+xSpeed = screenw / 1280 * 8
+ySpeed = screenw / 1280 * 10
 
 default_y = 149
 
 bumpImpact_y_offset  = -18
 
-friction = 0.4
+friction = 1280 / screenw * 0.4 
+
+currentCollection = "main.collection"
 
 
 function vfx(url, pos1)
@@ -90,8 +100,8 @@ function dashFist(self)
 	if self.attacking4 and self.dashCooldown == 0 then
 		self.dashCooldown = 1
 
-		if self.direction == 1 then vfx_particle(self.rTrailUrl, vmath.vector3(self.pos.x + 160, self.pos.y, self.pos.z)) end
-		if self.direction == -1 then vfx_particle(self.lTrailUrl, vmath.vector3(self.pos.x - 160, self.pos.y, self.pos.z)) end
+		if self.direction == 1 then vfx_particle(self.rTrailUrl, vmath.vector3(self.pos.x + 1280 / screenw * 150, self.pos.y, self.pos.z)) end
+		if self.direction == -1 then vfx_particle(self.lTrailUrl, vmath.vector3(self.pos.x - 1280 / screenw * 150, self.pos.y, self.pos.z)) end
 		
 		local endPos = vmath.vector3()
 		local startPos = vmath.vector3()
@@ -110,15 +120,15 @@ function dashFist(self)
 		endPos2 = vmath.vector3(endPos)
 		startPos2 = vmath.vector3(startPos)
 		
-		if endPos2.x > 1320 then
-			local offset = endPos2.x - 1320
+		if endPos2.x > screenw + 40 then
+			local offset = endPos2.x - screenw + 40
 			endPos2.x = -20 + offset
 			startPos2.x = -20
 		else 
 			if endPos2.x < -20 then 
 				local offset = endPos2.x - 20
-				endPos2.x = 1320 - offset 
-				startPos2.x = 1320
+				endPos2.x = screenw + 40 - offset 
+				startPos2.x = screenw + 40
 			end 
 		end
 
@@ -168,6 +178,7 @@ function fist(self)
 				smap[self.opponent].hp = smap[self.opponent].hp - 20
 				smap[self.opponent].gotHit1 = true
 				print(smap[self.opponent].hp)
+				table.insert(sfx, "punch")
 			end
 		end
 		self.dealDmg1 = false
@@ -225,7 +236,7 @@ function flykick(self)
 		
 		self.flyDm = self.flyDm + 16
 
-		if self.flyDm > 160 then
+		if self.flyDm > 240 then
 			self.flyDm = 0
 			self.attacking3 = false
 			self.dealDmg3 = false
@@ -369,4 +380,52 @@ function resetGameStatus()
 		go.set_position(default_pos2, "/char2")
 		
 	end
+end
+
+function rectangleCollision(x1, x2, y1, y2, xc, yc)
+	if (xc > x1 and xc < x2) and (yc > y1 and yc < y2) then
+		return true
+	end
+	return false
+end
+
+function button_animate(self, dx, dy, click_function, switch)
+	if switch == nil or switch == false then
+		if rectangleCollision(self.pos.x - 48, self.pos.x + 48, self.pos.y - 24, self.pos.y + 24, mpos.x, mpos.y) and not (self.currentanim == "click") then
+			animate(self, "hover")
+			if keyPressed("MB1") then
+				animate(self, "click")
+			end
+
+		else
+			if self.currentanim == "hover" then
+				animate(self, "default")
+			end
+		end
+
+		if self.currentanim == "click" and not (keyPressed("MB1")) then
+			animate(self, "hover")
+			click_function(self)
+		end
+	end
+	if switch == true then
+		if rectangleCollision(self.pos.x - 48, self.pos.x + 48, self.pos.y - 24, self.pos.y + 24, mpos.x, mpos.y) and not (self.currentanim == "default") then
+			animate(self, "hover")
+			if keyPressed("MB1") then
+				animate(self, "default")
+			end
+
+		else
+			if self.currentanim == "hover" then
+				animate(self, "click")
+			end
+
+		end
+
+		if self.currentanim == "default" and not (keyPressed("MB1")) then
+			animate(self, "hover")
+			click_function(self)
+		end
+	end
+
 end

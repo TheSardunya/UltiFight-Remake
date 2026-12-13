@@ -1,0 +1,39 @@
+require("assets.scripts.global")
+go.property("buttonid", 0)
+function init(self)
+	self.playButton = 1
+	self.settingsButton = 2
+	self.currentanim = "default"
+	self.pos = go.get_position("Buttons") + go.get_position()
+end
+
+local function clicked(self)
+	if self.buttonid == self.playButton then
+		smap[1].dead = false
+		smap[2].dead = false
+		currentCollection = "main.collection"
+		msg.post("main:/collectionCreator#collectionproxy", "disable")
+		msg.post("main:/collectionCreator#collectionproxy", "final")
+		msg.post("main:/collectionCreator#collectionproxy", "unload")
+	end
+	if self.buttonid == self.settingsButton then
+		msg.post("#collectionproxy", "load")
+		msg.post("#collectionproxy", "init")
+		msg.post("#collectionproxy", "enable")
+		currentCollection = "options.collection"
+	end
+end
+
+function fixed_update(self, dt)
+	button_animate(self, 48, 24, clicked)
+	if keyPressed("Esc") and self.buttonid == self.settingsButton then
+		if currentCollection == "options.collection" then
+			msg.post("#collectionproxy", "disable")
+			msg.post("#collectionproxy", "final")
+			msg.post("#collectionproxy", "unload")
+			currentCollection = "menu.collection"
+		end
+		
+	end
+end
+

@@ -10,7 +10,7 @@ emitters {
   properties {
     key: EMITTER_KEY_SPAWN_RATE
     points {
-      y: 50.0
+      y: 100.0
     }
   }
   properties {

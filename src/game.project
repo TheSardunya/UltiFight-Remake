@@ -1,5 +1,5 @@
 [bootstrap]
-main_collection = /main/main.collectionc
+main_collection = /collections/main.collectionc
 
 [script]
 shared_state = 1
@@ -7,13 +7,10 @@ shared_state = 1
 [display]
 width = 1280
 height = 720
+high_dpi = 1
 
 [android]
 input_method = HiddenInputField
-
-[physics]
-gravity_y = -1000.0
-scale = 0.001
 
 [html5]
 scale_mode = stretch
@@ -22,9 +19,7 @@ scale_mode = stretch
 title = UltiFight Remake
 version = 1.1
 developer = TheSardunya
-
-[sprite]
-subpixels = 0
+dependencies#0 = https://github.com/subsoap/defos/archive/refs/tags/v2.8.7.zip
 
 [windows]
 app_icon = /assets/UltiFight.ico

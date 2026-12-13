@@ -1,0 +1,19 @@
+require("assets.scripts.global")
+function init(self)
+	
+end
+
+function fixed_update(self, dt)
+	if keyPressed("Esc") and not (smap[1].dead and smap[2].dead) then
+		smap[1].dead = true
+		smap[2].dead = true
+		msg.post("#collectionproxy", "load")
+		msg.post("#collectionproxy", "init")
+		msg.post("#collectionproxy", "enable")
+		currentCollection = "menu.collection"
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	
+end

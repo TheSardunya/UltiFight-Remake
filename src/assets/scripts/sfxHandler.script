@@ -1,0 +1,16 @@
+require("assets.scripts.global")
+
+local function playsfx()
+	if not (sfx[1] == nil) then
+		
+		for i = 1, #sfx, 1 do
+			sound.play("/sfxHandler#" .. sfx[i])
+		end
+		
+	end
+	sfx = {}
+end
+
+function fixed_update(self, dt)
+	playsfx()
+end

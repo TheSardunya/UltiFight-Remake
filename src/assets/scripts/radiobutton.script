@@ -1,0 +1,22 @@
+go.property("buttonid", 0)
+function init(self)
+	self.pos = go.get_position()
+	self.switch = defos.is_fullscreen()
+	if self.switch then
+		self.currentanim = "click"
+	else
+		self.currentanim = "default"
+	end
+	self.fullscreenButton = 1
+end
+
+local function clicked(self)
+	self.switch = not (self.switch)
+	if self.buttonid == self.fullscreenButton then
+		defos.toggle_fullscreen()
+	end
+end
+
+function fixed_update(self, dt)
+	button_animate(self, 8, 8, clicked, self.switch)
+end

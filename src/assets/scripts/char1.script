@@ -98,7 +98,8 @@ function fixed_update(self, dt)
 			end
 
 			if keyPressed(self.JumpMovementKey) and self.onGround then
-				self.gravity = 10
+				self.gravity = ySpeed
+				
 				jump(self)
 				self.jump = true
 				self.onGround = false
@@ -148,10 +149,10 @@ function fixed_update(self, dt)
 
 	end
 
-	if self.pos.x > 1320 then
+	if self.pos.x > screenw + 40 then
 		self.pos.x = -20
 	else 
-		if self.pos.x < -20 then self.pos.x = 1320 end 
+		if self.pos.x < -20 then self.pos.x = screenw + 40 end 
 	end
 
 	if not self.onGround and not self.attacking2 and not self.attacking3 then

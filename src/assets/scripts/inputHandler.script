@@ -6,4 +6,9 @@ end
 
 function on_input(self, action_id, action)
 	putKey(action, action_id)
+	if action.source == hash("mouse") then 
+		local mouseposition = camera.screen_to_world(vmath.vector3(action.screen_x, action.screen_y, 0))
+		mpos.x = mouseposition.x
+		mpos.y = mouseposition.y
+	end
 end

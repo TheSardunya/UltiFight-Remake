@@ -62,7 +62,15 @@ key_trigger {
   input: KEY_RSHIFT
   action: "Rshift"
 }
+key_trigger {
+  input: KEY_ESC
+  action: "Esc"
+}
 mouse_trigger {
   input: MOUSE_BUTTON_1
-  action: "touch"
+  action: "MB1"
+}
+mouse_trigger {
+  input: MOUSE_BUTTON_2
+  action: "MB2"
 }
