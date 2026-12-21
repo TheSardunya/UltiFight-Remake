@@ -14,6 +14,7 @@ local function clicked(self)
 	self.switch = not (self.switch)
 	if self.buttonid == self.fullscreenButton then
 		defos.toggle_fullscreen()
+		defos.set_borderless(true)
 	end
 end
 

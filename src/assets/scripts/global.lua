@@ -22,6 +22,8 @@ friction = 1280 / screenw * 0.4
 
 currentCollection = "main.collection"
 
+Esc = false
+
 
 function vfx(url, pos1)
 	local pos = vmath.vector3(pos1)

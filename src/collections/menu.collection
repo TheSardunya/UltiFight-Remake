@@ -41,6 +41,7 @@ embedded_instances {
 embedded_instances {
   id: "Buttons"
   children: "PlayButton"
+  children: "QuitButton"
   children: "SettingsButton"
   data: ""
   position {
@@ -108,5 +109,32 @@ embedded_instances {
   ""
   position {
     x: -150.0
+  }
+}
+embedded_instances {
+  id: "QuitButton"
+  data: "components {\n"
+  "  id: \"button\"\n"
+  "  component: \"/assets/scripts/button.script\"\n"
+  "  properties {\n"
+  "    id: \"buttonid\"\n"
+  "    value: \"3.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"default\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/sprites/quitbutton.tilesource\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    y: -160.0
   }
 }

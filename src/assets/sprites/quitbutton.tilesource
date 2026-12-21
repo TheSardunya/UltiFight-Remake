@@ -1,0 +1,20 @@
+image: "/assets/sprites/quitbutton.png"
+tile_width: 96
+tile_height: 48
+collision_groups: "default"
+animations {
+  id: "click"
+  playback: PLAYBACK_NONE
+  frames: 3
+}
+animations {
+  id: "default"
+  playback: PLAYBACK_NONE
+  frames: 1
+}
+animations {
+  id: "hover"
+  playback: PLAYBACK_NONE
+  frames: 2
+}
+extrude_borders: 2

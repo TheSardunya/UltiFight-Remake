@@ -1,3 +1,6 @@
 function init(self)
+	defos.disable_window_resize()
+	defos.set_window_size(nil, nil, 1280, 720)
+	defos.set_borderless(true)
 	msg.post("@render:", "use_camera_projection")
 end

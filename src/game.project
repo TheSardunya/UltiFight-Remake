@@ -12,9 +12,6 @@ high_dpi = 1
 [android]
 input_method = HiddenInputField
 
-[html5]
-scale_mode = stretch
-
 [project]
 title = UltiFight Remake
 version = 1.1
@@ -31,4 +28,10 @@ max_emitter_count = 1024
 [graphics]
 default_texture_min_filter = nearest
 default_texture_mag_filter = nearest
+
+[liveupdate]
+enabled = 0
+
+[html5]
+splash_image = /assets/ultifight.png
 

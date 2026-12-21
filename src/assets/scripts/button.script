@@ -3,6 +3,7 @@ go.property("buttonid", 0)
 function init(self)
 	self.playButton = 1
 	self.settingsButton = 2
+	self.quitButton = 3
 	self.currentanim = "default"
 	self.pos = go.get_position("Buttons") + go.get_position()
 end
@@ -22,16 +23,20 @@ local function clicked(self)
 		msg.post("#collectionproxy", "enable")
 		currentCollection = "options.collection"
 	end
+	if self.buttonid == self.quitButton then
+		sys.exit(0)
+	end
 end
 
 function fixed_update(self, dt)
 	button_animate(self, 48, 24, clicked)
-	if keyPressed("Esc") and self.buttonid == self.settingsButton then
+	if keyPressed("Esc") and self.buttonid == self.settingsButton and not Esc then
 		if currentCollection == "options.collection" then
 			msg.post("#collectionproxy", "disable")
 			msg.post("#collectionproxy", "final")
 			msg.post("#collectionproxy", "unload")
 			currentCollection = "menu.collection"
+			Esc = true
 		end
 		
 	end
